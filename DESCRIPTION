@@ -1,0 +1,38 @@
+Package: LexOPS
+Title: Selecting Matched Items for Factorial Designs
+Version: 0.6.4
+Date: 2026-11-09
+Authors@R: 
+    c(
+        person(given = "Jack",
+               family = "Taylor",
+               role = c("aut", "cre"),
+               email = "Taylor@psych.uni-frankfurt.de",
+               comment = c(ORCID = "0000-0003-4765-0118")),
+        person(given = "Alistair",
+               family = "Beith",
+               role = "aut",
+               comment = c(ORCID = "0000-0002-2260-4441"))
+    )
+Description: Select controlled items for factorial designs, matched with exact tolerances on any number of variables. Also supports (and can be combined with) matching on Euclidean distances and the outputs of functions. Full documentation is available at <https://jackedtaylor.github.io/LexOPSdocs/>. There is a 'shiny' app built with GUIs which supports most package functionality. The package is described by Taylor et al. (2020) <doi:10.3758/s13428-020-01389-1>.
+License: GPL-3
+Encoding: UTF-8
+VignetteBuilder: knitr
+Imports: rlang, pak, ggplot2, stats, scales, magrittr
+Suggests: lexopsdata (>= 0.0.1), stringr, tidyr, tibble, dplyr, purrr,
+        knitr, rmarkdown, testthat (>= 2.1.0), shiny, plotly,
+        ggwordcloud, shinydashboard, colourpicker, shinycssloaders,
+        shinyjs, viridis, stringdist, DT, readr, forcats
+Additional_repositories: https://JackEdTaylor.github.io/lexopsdata
+URL: https://JackEdTaylor.github.io/LexOPSdocs/,
+        https://github.com/JackEdTaylor/LexOPS/
+BugReports: https://github.com/JackEdTaylor/LexOPS/issues
+Config/roxygen2/version: 8.1.0
+NeedsCompilation: no
+Packaged: 2026-11-09 08:13:21 UTC; Jack
+Author: Jack Taylor [aut, cre] (ORCID: <https://orcid.org/0000-0003-4765-0118>),
+  Alistair Beith [aut] (ORCID: <https://orcid.org/0000-0002-2260-4441>)
+Maintainer: Jack Taylor <Taylor@psych.uni-frankfurt.de>
+Depends: R (>= 4.1.0)
+Repository: CRAN
+Date/Publication: 2026-12-01 15:00:09 UTC

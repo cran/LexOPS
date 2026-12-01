@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Jack Taylor" />
+
+
+<title>Higher Level Controls (control_for_map)</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Higher Level Controls
+(control_for_map)</h1>
+<h4 class="author">Jack Taylor</h4>
+
+
+
+<p>The <code>control_for()</code> function works well when your variable
+is 1-dimensional, with a single value for each word, as it is for
+variables like Length, Frequency or Concreteness. Things become slightly
+trickier, however, when controlling for distance or similarity values,
+which can be calculated for each unique combination of words (i.e. <span class="math inline">\(n^2\)</span> values). One easy solution is to use
+<code>control_for_map()</code> to pass a function which should be used
+to calculate the value between any two words. Simple examples for
+controlling for orthographic and phonological similarity are available
+in the <a href="https://jackedtaylor.github.io/LexOPSdocs/advanced-stimulus-generation.html#map-functions-as-controls">package
+bookdown site</a>. This vignette demonstrates how to build your own
+function for <code>control_for_map()</code>, which in this example
+controls for semantic similarity.</p>
+<div id="packages" class="section level1">
+<h1>Packages</h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;lexopsdata&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">eval =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="fu">library</span>(lexopsdata)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="fu">library</span>(LexOPS)</span></code></pre></div>
+</div>
+<div id="importing-datsets" class="section level1">
+<h1>Importing Datsets</h1>
+<p>The word pair norms come from <a href="https://doomlab.shinyapps.io/double_words/">Erin Buchanan and
+colleagues</a>. This dataset indexes semantic similarity between cues
+and targets. Alternative sources of semantic association/relatedness
+values include the <a href="https://smallworldofwords.org/en/project">Small World of
+Words</a>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">&quot;https://media.githubusercontent.com/media/doomlab/shiny-server/master/wn_double/double_words.csv&quot;</span>)</span></code></pre></div>
+<pre><code>## Rows: 208515 Columns: 10
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: &quot;,&quot;
+## chr (2): CUE, TARGET
+## dbl (8): root, raw, affix, cosine2013, jcn, lsa, fsg, bsg
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div id="creating-the-semantic-similarity-function" class="section level1">
+<h1>Creating the Semantic Similarity Function</h1>
+<p>The function we create should index the similarity between <span class="math inline">\(n\)</span> matches (in a vector) and a target word
+(as a single string). The result should be a vector of values of length
+<span class="math inline">\(n\)</span>, in the same order as the
+matches. Using the <code>pairs</code> tibble, we can use some
+<code>dplyr</code> manipulation to return the required values as a
+vector. This function returns the <code>root</code> values, indexing the
+cosine of two words’ semantic overlap for root words (see <a href="https://doomlab.shinyapps.io/double_words/">here</a> for more
+details).</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>sem_matches <span class="ot">&lt;-</span> <span class="cf">function</span>(matches, target) {</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="co"># for speed, return N ones if possible</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">all</span>(matches<span class="sc">==</span>target)) <span class="fu">return</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(matches)))</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="co"># find each match-target association value</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">CUE =</span> matches, <span class="at">TARGET =</span> target) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    <span class="fu">full_join</span>(pairs, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;CUE&quot;</span>, <span class="st">&quot;TARGET&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="fu">filter</span>(TARGET <span class="sc">==</span> target <span class="sc">&amp;</span> CUE <span class="sc">%in%</span> matches) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>    <span class="fu">pull</span>(root)</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>}</span></code></pre></div>
+<p>Let’s test the function on some example match-target
+combinations.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># should return 1</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">sem_matches</span>(<span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;yellow&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] 1</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># should return 3 values: 1 if identical, 0&lt;x&lt;1 if value present, NA if missing</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">sem_matches</span>(<span class="fu">c</span>(<span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;sun&quot;</span>, <span class="st">&quot;leaf&quot;</span>), <span class="st">&quot;yellow&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] 1.0000000 0.2458601        NA</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># would return N=nrow(lexops) values (mostly NA) of similarity to &quot;yellow&quot;</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co"># sem_matches(lexops$string, &quot;yellow&quot;)</span></span></code></pre></div>
+</div>
+<div id="generating-stimuli" class="section level1">
+<h1>Generating Stimuli</h1>
+<p>We can now generate stimuli controlling for semantic similarity. If
+we want to generate words which are highly semantically related, we can
+control for semantic relatedness of <span class="math inline">\(&gt;=0.5\)</span> cosine similarity to an
+iteration’s match null. Since a match null is placed at 0, and will have
+a similarity of 1 to itself, we set the <code>control_for_map()</code>
+tolerance to <code>-0.5:0</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># speed up by removing unusable word pairs from pairs</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">filter</span>(pairs, root<span class="sc">&gt;=</span><span class="fl">0.5</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>stim <span class="ot">&lt;-</span> lexops <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="co"># speed up by removing strings unknown to pairs df</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(string <span class="sc">%in%</span> pairs<span class="sc">$</span>CUE) <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="co"># create a random 2-level split</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>  <span class="fu">split_random</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>  <span class="co"># control for semantic similarity</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>  <span class="fu">control_for_map</span>(sem_matches, string, <span class="sc">-</span><span class="fl">0.5</span><span class="sc">:</span><span class="dv">0</span>, <span class="at">name =</span> <span class="st">&quot;root_cosine&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>  <span class="co"># control for other values</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>  <span class="fu">control_for</span>(Length, <span class="dv">0</span><span class="sc">:</span><span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>  <span class="fu">control_for</span>(PoS.SUBTLEX_UK) <span class="sc">|&gt;</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>  <span class="fu">control_for</span>(Zipf.SUBTLEX_UK, <span class="sc">-</span><span class="fl">0.2</span><span class="sc">:</span><span class="fl">0.2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>  <span class="co"># generate 20 items per factorial cell (40 total)</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="dv">20</span>)</span></code></pre></div>
+<pre><code>## Warning in split_random(dplyr::filter(lexops, string %in% pairs$CUE), 2): It is
+## generally recommended to set equal_size=TRUE when using split_random(), as this
+## can usually generate more stimuli</code></pre>
+<pre><code>## Generated 1/20 (5%). 2 total iterations, 0.50 success rate.Generated 2/20 (10%). 4 total iterations, 0.50 success rate.Generated 3/20 (15%). 52 total iterations, 0.06 success rate.Generated 4/20 (20%). 189 total iterations, 0.02 success rate.Generated 5/20 (25%). 267 total iterations, 0.02 success rate.Generated 6/20 (30%). 323 total iterations, 0.02 success rate.Generated 7/20 (35%). 334 total iterations, 0.02 success rate.Generated 8/20 (40%). 375 total iterations, 0.02 success rate.Generated 9/20 (45%). 452 total iterations, 0.02 success rate.Generated 10/20 (50%). 486 total iterations, 0.02 success rate.Generated 11/20 (55%). 506 total iterations, 0.02 success rate.Generated 12/20 (60%). 530 total iterations, 0.02 success rate.Generated 13/20 (65%). 533 total iterations, 0.02 success rate.Generated 14/20 (70%). 795 total iterations, 0.02 success rate.Generated 15/20 (75%). 804 total iterations, 0.02 success rate.Generated 16/20 (80%). 879 total iterations, 0.02 success rate.Generated 17/20 (85%). 1055 total iterations, 0.02 success rate.Generated 18/20 (90%). 1097 total iterations, 0.02 success rate.Generated 19/20 (95%). 1350 total iterations, 0.01 success rate.Generated 20/20 (100%). 1644 total iterations, 0.01 success rate.</code></pre>
+<p>Here are our 20 items per factorial cell, matched by Semantic
+Similarity, Length, Part of Speech, and Frequency.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">print</span>(stim)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="right">item_nr</th>
+<th align="left">A1</th>
+<th align="left">A2</th>
+<th align="left">match_null</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="left">cereal</td>
+<td align="left">barley</td>
+<td align="left">A1</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="left">seagull</td>
+<td align="left">buzzard</td>
+<td align="left">A1</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="left">trout</td>
+<td align="left">squid</td>
+<td align="left">A1</td>
+</tr>
+<tr class="even">
+<td align="right">4</td>
+<td align="left">goat</td>
+<td align="left">calf</td>
+<td align="left">A1</td>
+</tr>
+<tr class="odd">
+<td align="right">5</td>
+<td align="left">her</td>
+<td align="left">she</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">6</td>
+<td align="left">bright</td>
+<td align="left">yellow</td>
+<td align="left">A2</td>
+</tr>
+<tr class="odd">
+<td align="right">7</td>
+<td align="left">blueberry</td>
+<td align="left">cranberry</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">8</td>
+<td align="left">viola</td>
+<td align="left">bugle</td>
+<td align="left">A1</td>
+</tr>
+<tr class="odd">
+<td align="right">9</td>
+<td align="left">parsley</td>
+<td align="left">lettuce</td>
+<td align="left">A1</td>
+</tr>
+<tr class="even">
+<td align="right">10</td>
+<td align="left">contract</td>
+<td align="left">conflict</td>
+<td align="left">A1</td>
+</tr>
+<tr class="odd">
+<td align="right">11</td>
+<td align="left">canal</td>
+<td align="left">shore</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">12</td>
+<td align="left">gone</td>
+<td align="left">move</td>
+<td align="left">A2</td>
+</tr>
+<tr class="odd">
+<td align="right">13</td>
+<td align="left">leaf</td>
+<td align="left">seed</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">14</td>
+<td align="left">schedule</td>
+<td align="left">homework</td>
+<td align="left">A1</td>
+</tr>
+<tr class="odd">
+<td align="right">15</td>
+<td align="left">pants</td>
+<td align="left">shirt</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">16</td>
+<td align="left">pull</td>
+<td align="left">push</td>
+<td align="left">A2</td>
+</tr>
+<tr class="odd">
+<td align="right">17</td>
+<td align="left">jane</td>
+<td align="left">mary</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">18</td>
+<td align="left">flame</td>
+<td align="left">torch</td>
+<td align="left">A1</td>
+</tr>
+<tr class="odd">
+<td align="right">19</td>
+<td align="left">pound</td>
+<td align="left">punch</td>
+<td align="left">A2</td>
+</tr>
+<tr class="even">
+<td align="right">20</td>
+<td align="left">woman</td>
+<td align="left">girls</td>
+<td align="left">A1</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
